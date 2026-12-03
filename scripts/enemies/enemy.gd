@@ -12,6 +12,9 @@ var direction: int = 1
 var start_x: float
 var defeated := false
 var target_player: Node2D
+var damage_flash: Tween
+var original_modulate: Color
+var last_health: int
 
 @onready var ray_cast_right: RayCast2D = $RayCastRight
 @onready var ray_cast_left: RayCast2D = $RayCastLeft
@@ -31,6 +34,9 @@ func _ready() -> void:
 		health.name = "Health"
 		health.max_health = 50
 		add_child(health)
+	original_modulate = animated_sprite.modulate
+	last_health = health.current_health
+	health.health_changed.connect(_on_health_changed)
 	health.died.connect(die)
 	detection_zone.body_entered.connect(_on_detection_zone_body_entered)
 	detection_zone.body_exited.connect(_on_detection_zone_body_exited)
@@ -149,10 +155,25 @@ func try_stomp(player: Node2D) -> bool:
 	return true
 
 
+func _on_health_changed(current: int, _maximum: int) -> void:
+	var damaged := current < last_health
+	last_health = current
+	if defeated or current <= 0 or not damaged:
+		return
+	if damage_flash and damage_flash.is_valid():
+		damage_flash.kill()
+	animated_sprite.modulate = Color(1.0, 0.35, 0.35, original_modulate.a)
+	damage_flash = create_tween()
+	damage_flash.tween_property(animated_sprite, "modulate", original_modulate, 0.18)
+
+
 func die(allow_drop: bool = true) -> void:
 	if defeated:
 		return
 	defeated = true
+	if damage_flash and damage_flash.is_valid():
+		damage_flash.kill()
+	animated_sprite.modulate = original_modulate
 	var health := get_node_or_null("Health") as Health
 	if health != null and not health.is_dead:
 		health.die()

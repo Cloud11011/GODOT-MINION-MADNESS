@@ -401,6 +401,7 @@ position = Vector2(-282, -147)
 
 [node name="Health" type="Node" parent="vector" unique_id=1623434621]
 script = ExtResource("4_7nvrk")
+max_health = 50
 
 [node name="HitBox" type="Area2D" parent="vector" unique_id=1540133584 groups=["enemy_hitbox"]]
 monitoring = false

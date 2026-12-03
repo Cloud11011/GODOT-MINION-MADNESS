@@ -48,6 +48,8 @@ func throw_banana() -> bool:
 	throw_cooldown_left = throw_cooldown
 	var facing := -1.0 if animated_sprite.flip_h else 1.0
 	var banana = BananaProjectile.instantiate()
+	if playable_bounds.has_area():
+		banana.set("campaign_hit_radius", 6.0)
 	# Campaign sprite/body are offset six pixels from the root. The boss
 	# variant is centered and keeps its current projectile origin unchanged.
 	var origin_offset := Vector2(6, 0) if playable_bounds.has_area() else Vector2.ZERO
