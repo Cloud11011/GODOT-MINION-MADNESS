@@ -489,6 +489,12 @@ position = Vector2(879, 118)
 [node name="banana55" parent="." unique_id=1360883807 instance=ExtResource("7_y0kc7")]
 position = Vector2(1078, 118)
 
+[node name="AccessLift" parent="." instance=ExtResource("3_pbc48")]
+position = Vector2(340, 450)
+travel_offset = Vector2(0, -107)
+travel_speed = 45.0
+endpoint_wait = 0.85
+
 [node name="HorizontalBridgeLower" parent="." instance=ExtResource("3_pbc48")]
 position = Vector2(292, 290)
 travel_offset = Vector2(52, 0)

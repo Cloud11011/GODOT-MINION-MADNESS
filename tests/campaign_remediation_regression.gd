@@ -144,11 +144,13 @@ func _run() -> void:
 	var two_signs: Array[Vector2] = [Vector2(360,568), Vector2(1000,504), Vector2(456,456), Vector2(680,248)]
 	check_signs(level, 4, two_signs)
 	check(get_nodes_in_group("enemies").size() == 5, "Level 2 contains five active enemies")
-	var two_platforms: Array[String] = ["level2platform", "level2platform2", "level2platform3", "HorizontalBridgeLower", "HorizontalBridgeMiddle", "HorizontalBridgeUpper"]
+	var two_platforms: Array[String] = ["level2platform", "level2platform2", "level2platform3", "HorizontalBridgeLower", "HorizontalBridgeMiddle", "HorizontalBridgeUpper", "AccessLift"]
 	await check_motion(level, two_platforms)
 	for name in ["HorizontalBridgeLower", "HorizontalBridgeMiddle", "HorizontalBridgeUpper"]:
 		var bridge = level.get_node(name)
 		check(bridge.travel_offset.x != 0.0 and is_zero_approx(bridge.travel_offset.y), name + " moves horizontally")
+	var access_lift = level.get_node("AccessLift")
+	check(is_zero_approx(access_lift.travel_offset.x) and access_lift.travel_offset.y < -100.0, "access lift bridges the lower-to-middle vertical gap")
 	var first_lift = level.get_node("level2platform")
 	var second_lift = level.get_node("level2platform2")
 	var third_lift = level.get_node("level2platform3")
