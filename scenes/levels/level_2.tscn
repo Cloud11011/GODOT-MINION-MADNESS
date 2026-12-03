@@ -11,7 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://bhd2bnltaxq76" path="res://scenes/ui/pause_menu.tscn" id="10_pause_menu"]
 [ext_resource type="Script" uid="uid://cp2sf1onjtynv" path="res://scripts/systems/level_exit.gd" id="11_boss_exit_script"]
 [ext_resource type="PackedScene" uid="uid://b0lvuv2cn6qot" path="res://scenes/bosses/boss_fight.tscn" id="12_boss_arena"]
-[ext_resource type="Script" uid="uid://cdy0bisqqbgh5" path="res://scripts/interactables/checkpoint.gd" id="13_checkpoint_script"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/checkpoint.tscn" id="checkpoint_sign"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/killzone.tscn" id="killzone_scene"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eqxsl"]
 texture = ExtResource("2_pbc48")
@@ -210,8 +211,17 @@ texture = ExtResource("2_pbc48")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_eqxsl")
 
-[sub_resource type="RectangleShape2D" id="Level2CheckpointShape"]
-size = Vector2(34, 95)
+[sub_resource type="RectangleShape2D" id="PoisonRun_7"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="PoisonRun_2"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="PoisonRun_1"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="FallDeathShape"]
+size = Vector2(1440, 80)
 
 [sub_resource type="RectangleShape2D" id="BossExitShape"]
 size = Vector2(64, 100)
@@ -227,6 +237,15 @@ texture = ExtResource("1_jm1iu")
 
 [node name="Minions" parent="." unique_id=894372652 instance=ExtResource("6_wo48x")]
 position = Vector2(8, 533)
+playable_bounds = Rect2(-160, -180, 1520, 940)
+speed = 115.0
+jump_velocity = -350.0
+ground_acceleration = 1800.0
+ground_deceleration = 2200.0
+air_acceleration = 1600.0
+floor_snap_length = 3.0
+platform_on_leave = 1
+platform_floor_layers = 1
 
 [node name="Camera2D" type="Camera2D" parent="Minions" unique_id=570027417]
 position = Vector2(8, -4)
@@ -237,6 +256,8 @@ limit_right = 1200
 limit_bottom = 688
 limit_smoothed = true
 position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+process_callback = 0
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1426925904]
 z_index = 1
@@ -255,10 +276,17 @@ position = Vector2(156, 331)
 position = Vector2(75, 94)
 
 [node name="level2platform" parent="." unique_id=2105033950 instance=ExtResource("3_pbc48")]
-position = Vector2(944, 57)
+position = Vector2(1048, 470)
+travel_offset = Vector2(0, -125)
+travel_speed = 55
+endpoint_wait = 0.85
 
 [node name="level2platform2" parent="." unique_id=1657625146 instance=ExtResource("3_pbc48")]
-position = Vector2(831, -147)
+position = Vector2(984, 355)
+travel_offset = Vector2(0, -125)
+start_at_end = true
+travel_speed = 55
+endpoint_wait = 0.85
 
 [node name="krazyminioninsidecage" parent="." unique_id=1299788935 instance=ExtResource("4_eqxsl")]
 position = Vector2(507, 263)
@@ -291,7 +319,10 @@ position = Vector2(644, 231)
 position = Vector2(620, 233)
 
 [node name="level2platform3" parent="." unique_id=700776852 instance=ExtResource("3_pbc48")]
-position = Vector2(864, -289)
+position = Vector2(1044, 240)
+travel_offset = Vector2(0, -130)
+travel_speed = 55
+endpoint_wait = 0.85
 
 [node name="banana" parent="." unique_id=1597111799 instance=ExtResource("7_y0kc7")]
 position = Vector2(122, 610)
@@ -458,6 +489,44 @@ position = Vector2(879, 118)
 [node name="banana55" parent="." unique_id=1360883807 instance=ExtResource("7_y0kc7")]
 position = Vector2(1078, 118)
 
+[node name="AccessLift" parent="." instance=ExtResource("3_pbc48")]
+position = Vector2(340, 450)
+travel_offset = Vector2(0, -107)
+travel_speed = 45.0
+endpoint_wait = 0.85
+
+[node name="HorizontalBridgeLower" parent="." instance=ExtResource("3_pbc48")]
+position = Vector2(292, 290)
+travel_offset = Vector2(52, 0)
+travel_speed = 40.0
+endpoint_wait = 0.85
+
+[node name="HorizontalBridgeMiddle" parent="." instance=ExtResource("3_pbc48")]
+position = Vector2(690, 220)
+travel_offset = Vector2(206, 0)
+travel_speed = 65.0
+endpoint_wait = 0.95
+
+[node name="HorizontalBridgeUpper" parent="." instance=ExtResource("3_pbc48")]
+position = Vector2(840, 68)
+travel_offset = Vector2(210, 0)
+travel_speed = 65.0
+endpoint_wait = 0.95
+
+[node name="KrazyMiddle" parent="." instance=ExtResource("5_b4j7a")]
+position = Vector2(412, 252)
+patrol_distance = 20.0
+speed = 55.0
+chase_speed = 95.0
+contact_damage = 15
+
+[node name="KrazyUpper" parent="." instance=ExtResource("5_b4j7a")]
+position = Vector2(400, 76)
+patrol_distance = 36.0
+speed = 65.0
+chase_speed = 105.0
+contact_damage = 20
+
 [node name="HUD" parent="." unique_id=615369625 instance=ExtResource("8_8qukl")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=550777111]
@@ -466,18 +535,17 @@ position = Vector2(1078, 118)
 offset_top = -8.0
 offset_bottom = -8.0
 
-[node name="Checkpoint1" type="Area2D" parent="." unique_id=304501058]
-position = Vector2(590, 572)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("13_checkpoint_script")
+[node name="Checkpoint1" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(360, 568)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint1" unique_id=1633041956]
-position = Vector2(0, -16)
-shape = SubResource("Level2CheckpointShape")
+[node name="Checkpoint2" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(1000, 504)
 
-[node name="RespawnPoint" type="Marker2D" parent="Checkpoint1" unique_id=304954008]
-position = Vector2(0, 13)
+[node name="Checkpoint3" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(456, 456)
+
+[node name="Checkpoint4" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(680, 248)
 
 [node name="BossExit" type="Area2D" parent="." unique_id=1399934002]
 position = Vector2(1110, 95)
@@ -498,5 +566,179 @@ offset_bottom = -70.0
 theme_override_colors/font_color = Color(1, 0.65, 0.2, 1)
 theme_override_font_sizes/font_size = 22
 text = "BOSS FIGHT >"
+
+[node name="PoisonDeath_63_33" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(1064, 536)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_63_33"]
+shape = SubResource("PoisonRun_7")
+
+[node name="PoisonDeath_63_34" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(1064, 552)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_63_34"]
+shape = SubResource("PoisonRun_7")
+
+[node name="PoisonDeath_63_35" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(1064, 568)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_63_35"]
+shape = SubResource("PoisonRun_7")
+
+[node name="PoisonDeath_66_36" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(1072, 584)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_66_36"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_28_37" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(456, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_28_37"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_42_37" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(680, 600)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_42_37"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_23_38" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(384, 616)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_23_38"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_28_38" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(464, 616)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_28_38"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_37_38" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(608, 616)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_37_38"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_42_38" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(680, 616)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_42_38"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_23_39" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(384, 632)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_23_39"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_28_39" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(464, 632)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_28_39"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_33_39" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(536, 632)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_33_39"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_37_39" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(608, 632)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_37_39"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_42_39" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(680, 632)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_42_39"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_49_39" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(792, 632)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_49_39"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_23_40" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(376, 648)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_23_40"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_28_40" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(464, 648)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_28_40"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_33_40" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(536, 648)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_33_40"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_37_40" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(608, 648)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_37_40"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_42_40" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(680, 648)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_42_40"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_49_40" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(792, 648)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_49_40"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_23_41" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(376, 664)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_23_41"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_28_41" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(464, 664)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_28_41"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_33_41" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(536, 664)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_33_41"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_37_41" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(608, 664)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_37_41"]
+shape = SubResource("PoisonRun_2")
+
+[node name="PoisonDeath_42_41" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(680, 664)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_42_41"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_49_41" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(792, 664)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_49_41"]
+shape = SubResource("PoisonRun_1")
+
+[node name="FallDeathbox" parent="." instance=ExtResource("killzone_scene")]
+position = Vector2(600, 740)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallDeathbox"]
+shape = SubResource("FallDeathShape")
 
 [connection signal="body_entered" from="BossExit" to="BossExit" method="_on_body_entered"]

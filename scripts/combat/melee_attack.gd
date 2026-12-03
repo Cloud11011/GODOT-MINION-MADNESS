@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func request_attack(facing: float) -> bool:
 	var player := get_parent()
-	if get_tree().paused or bool(player.get("is_dead")):
+	if get_tree().paused or not GameManager.can_interact(player):
 		return false
 	if cooldown_remaining > 0.0 or phase != 0:
 		return false
@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 	if phase == 0:
 		return
 	var player := get_parent()
-	if bool(player.get("is_dead")):
+	if not GameManager.can_interact(player):
 		_cancel_attack()
 		return
 	phase_remaining -= delta
@@ -59,12 +59,15 @@ func _physics_process(delta: float) -> void:
 
 
 func _damage_enemy(body: Node2D) -> void:
-	if not is_instance_valid(body) or not body.is_in_group("enemies"):
+	if not is_instance_valid(body) or not (body.is_in_group("enemies") or body.is_in_group("boss")):
 		return
 	var id := body.get_instance_id()
 	if already_hit.has(id):
 		return
 	already_hit[id] = true
+	if body.is_in_group("boss") and body.has_method("receive_banana_hit"):
+		body.receive_banana_hit(damage)
+		return
 	var health := body.get_node_or_null("Health") as Health
 	if health != null and not health.is_dead:
 		health.take_damage(damage)

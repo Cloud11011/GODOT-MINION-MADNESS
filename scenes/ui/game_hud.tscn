@@ -14,10 +14,14 @@
 [node name="HealthLabel" type="Label" parent="." unique_id=575907161]
 offset_left = 16.0
 offset_top = 16.0
-offset_right = 220.0
+offset_right = 310.0
 offset_bottom = 40.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_x6mpk")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 0.95)
+theme_override_constants/outline_size = 4
 theme_override_colors/font_color = Color(0.8905957, 0.8148404, 0, 1)
-theme_override_fonts/font = ExtResource("1_20ki6")
 text = "Minion life: 100/100"
 script = ExtResource("2_n5j44")
 player_path = NodePath("../../Minions/Health")
@@ -25,34 +29,48 @@ player_path = NodePath("../../Minions/Health")
 [node name="LivesLabel" type="Label" parent="." unique_id=1594765953]
 offset_left = 16.0
 offset_top = 72.0
-offset_right = 56.0
+offset_right = 310.0
 offset_bottom = 98.0
+mouse_filter = 2
 theme_override_fonts/font = ExtResource("3_x6mpk")
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 0.95)
+theme_override_constants/outline_size = 4
 script = ExtResource("4_ehshv")
 
 [node name="StatusLabel" type="Label" parent="." unique_id=1227914204]
 offset_left = 16.0
 offset_top = 44.0
-offset_right = 260.0
+offset_right = 310.0
 offset_bottom = 68.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("3_x6mpk")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 0.95)
+theme_override_constants/outline_size = 4
 script = ExtResource("5_4qk33")
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=252176755]
 offset_left = 16.0
 offset_top = 100.0
-offset_right = 56.0
+offset_right = 310.0
 offset_bottom = 123.0
+mouse_filter = 2
 theme_override_fonts/font = ExtResource("3_x6mpk")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 0.95)
+theme_override_constants/outline_size = 4
 script = ExtResource("6_tldsg")
 
 [node name="AmmoLabel" type="Label" parent="."]
 offset_left = 16.0
 offset_top = 130.0
-offset_right = 210.0
+offset_right = 310.0
 offset_bottom = 155.0
+mouse_filter = 2
 theme_override_fonts/font = ExtResource("3_x6mpk")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.05, 0.95)
+theme_override_constants/outline_size = 4
 text = "Ammo: 0"
 script = ExtResource("7_ammo_script")

@@ -10,7 +10,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if triggered:
 		return
 
-	if not body.is_in_group("player"):
+	if not GameManager.can_interact(body):
 		return
 
 	if next_level == null:

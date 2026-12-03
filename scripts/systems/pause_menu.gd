@@ -13,6 +13,8 @@ func pause() -> void:
 	get_tree().paused = true
 
 func testEsc() -> void:
+	if GameManager.transition_pending or GameManager.death_pending or GameManager.victory_pending:
+		return
 	if Input.is_action_just_pressed("esc"):
 		if get_tree().paused:
 			resume()
@@ -28,7 +30,7 @@ func _on_restart_button_pressed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	GameManager.back_to_menu()
 
 func _process(_delta: float) -> void:
 	testEsc()

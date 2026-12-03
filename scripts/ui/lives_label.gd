@@ -11,4 +11,3 @@ func _ready() -> void:
 
 func _on_lives_changed(new_lives: int) -> void:
 	text = "Lives: %d" % new_lives
-	print("Lives remaining: ", new_lives)

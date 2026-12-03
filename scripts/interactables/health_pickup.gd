@@ -10,7 +10,7 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if collected or not body.is_in_group("player"):
+	if collected or not GameManager.can_interact(body):
 		return
 
 	var health := body.get_node_or_null("Health") as Health

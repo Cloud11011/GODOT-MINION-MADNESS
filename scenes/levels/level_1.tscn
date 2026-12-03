@@ -12,7 +12,7 @@
 [ext_resource type="FontFile" uid="uid://c53kogtyjwsss" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="12_4knja"]
 [ext_resource type="Script" uid="uid://d2j883bxsocfv" path="res://scripts/ui/label.gd" id="13_voubc"]
 [ext_resource type="PackedScene" uid="uid://cbw3q4kgbu3fj" path="res://scenes/interactables/level_exit.tscn" id="16_06ecp"]
-[ext_resource type="Script" uid="uid://cdy0bisqqbgh5" path="res://scripts/interactables/checkpoint.gd" id="17_bahl2"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/checkpoint.tscn" id="checkpoint_sign"]
 [ext_resource type="PackedScene" uid="uid://bhd2bnltaxq76" path="res://scenes/ui/pause_menu.tscn" id="18_np2pn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0rdsr"]
@@ -349,133 +349,28 @@ texture = ExtResource("2_lrvbd")
 [sub_resource type="TileSet" id="TileSet_661gy"]
 sources/0 = SubResource("TileSetAtlasSource_d2op2")
 
-[sub_resource type="Animation" id="Animation_0rdsr"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-365, 211)]
-}
-
-[sub_resource type="Animation" id="Animation_ipu61"]
-resource_name = "move"
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-365, 211), Vector2(-240, 210)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ygxny"]
-_data = {
-&"RESET": SubResource("Animation_0rdsr"),
-&"move": SubResource("Animation_ipu61")
-}
-
-[sub_resource type="Animation" id="Animation_ygxny"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(2, 36)]
-}
-
-[sub_resource type="Animation" id="Animation_wi4c7"]
-resource_name = "move2"
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(2, 36), Vector2(-173, 36)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_70vka"]
-_data = {
-&"RESET": SubResource("Animation_ygxny"),
-&"move2": SubResource("Animation_wi4c7")
-}
-
-[sub_resource type="Animation" id="Animation_2l77h"]
-length = 1.0333333
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-440, 37)]
-}
-
-[sub_resource type="Animation" id="Animation_nqdth"]
-resource_name = "move3"
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-440, 37), Vector2(-439, -123)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_5cypo"]
-_data = {
-&"RESET": SubResource("Animation_2l77h"),
-&"move3": SubResource("Animation_nqdth")
-}
-
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pco66"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pco66"]
-size = Vector2(128, 49)
+[sub_resource type="RectangleShape2D" id="PoisonRun_4"]
+size = Vector2(64, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_661gy"]
-size = Vector2(99, 36)
+[sub_resource type="RectangleShape2D" id="PoisonRun_5"]
+size = Vector2(80, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_roufk"]
-size = Vector2(68, 26)
+[sub_resource type="RectangleShape2D" id="PoisonRun_3"]
+size = Vector2(48, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hhfbr"]
-size = Vector2(86, 29)
+[sub_resource type="RectangleShape2D" id="PoisonRun_6"]
+size = Vector2(96, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_np2pn"]
-size = Vector2(24, 34)
+[sub_resource type="RectangleShape2D" id="PoisonRun_8"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="PoisonRun_1"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="PoisonRun_10"]
+size = Vector2(160, 16)
 
 [node name="Main Game" type="Node2D" unique_id=679500092]
 y_sort_enabled = true
@@ -506,6 +401,7 @@ position = Vector2(-282, -147)
 
 [node name="Health" type="Node" parent="vector" unique_id=1623434621]
 script = ExtResource("4_7nvrk")
+max_health = 50
 
 [node name="HitBox" type="Area2D" parent="vector" unique_id=1540133584 groups=["enemy_hitbox"]]
 monitoring = false
@@ -519,6 +415,14 @@ light_mask = 2
 visibility_layer = 2
 z_index = 5
 position = Vector2(-439, 120)
+playable_bounds = Rect2(-560, -420, 1160, 700)
+jump_velocity = -330.0
+ground_acceleration = 1800.0
+ground_deceleration = 2200.0
+air_acceleration = 1600.0
+floor_snap_length = 3.0
+platform_on_leave = 1
+platform_floor_layers = 1
 
 [node name="Camera2D" type="Camera2D" parent="Minions" unique_id=1048503872]
 position = Vector2(8, -4)
@@ -529,6 +433,8 @@ limit_right = 496
 limit_bottom = 256
 limit_smoothed = true
 position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+process_callback = 0
 
 [node name="poison krazy minion" type="TileMapLayer" parent="." unique_id=61698003]
 z_index = 10
@@ -538,27 +444,21 @@ tile_set = SubResource("TileSet_661gy")
 
 [node name="AnimatableBody2D" parent="." unique_id=183425429 instance=ExtResource("9_ryfpa")]
 position = Vector2(-365, 211)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D" unique_id=616832509]
-libraries/ = SubResource("AnimationLibrary_ygxny")
-autoplay = &"move"
-speed_scale = 0.6
+travel_offset = Vector2(125, -1)
+travel_speed = 75
+endpoint_wait = 0.0
 
 [node name="AnimatableBody2D2" parent="." unique_id=616101120 instance=ExtResource("9_ryfpa")]
 position = Vector2(2, 36)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D2" unique_id=2114157308]
-libraries/ = SubResource("AnimationLibrary_70vka")
-autoplay = &"move2"
-speed_scale = 0.3
+travel_offset = Vector2(-175, 0)
+travel_speed = 52.5
+endpoint_wait = 0.0
 
 [node name="AnimatableBody2D3" parent="." unique_id=1423274099 instance=ExtResource("9_ryfpa")]
 position = Vector2(-440, 37)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D3" unique_id=883814972]
-libraries/ = SubResource("AnimationLibrary_5cypo")
-autoplay = &"move3"
-speed_scale = 0.6
+travel_offset = Vector2(1, -160)
+travel_speed = 96
+endpoint_wait = 0.0
 
 [node name="banana1" parent="." unique_id=1597111799 instance=ExtResource("10_ntdhj")]
 position = Vector2(-374, 200)
@@ -657,33 +557,107 @@ position = Vector2(-2, 188)
 position = Vector2(-1, 31)
 shape = SubResource("WorldBoundaryShape2D_pco66")
 
-[node name="killzone2" parent="." unique_id=2092165554 instance=ExtResource("11_0fu15")]
-position = Vector2(149, 24)
+[node name="PoisonDeath_10_-13" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(193, -199)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone2" unique_id=945504799]
-position = Vector2(28, 20.5)
-shape = SubResource("RectangleShape2D_pco66")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_10_-13"]
+shape = SubResource("PoisonRun_4")
 
-[node name="killzone3" parent="." unique_id=1695378001 instance=ExtResource("11_0fu15")]
-position = Vector2(-105, -81)
+[node name="PoisonDeath_17_-13" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(313, -199)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone3" unique_id=564117885]
-position = Vector2(8.5, 1)
-shape = SubResource("RectangleShape2D_661gy")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_17_-13"]
+shape = SubResource("PoisonRun_5")
 
-[node name="killzone4" parent="." unique_id=1917898857 instance=ExtResource("11_0fu15")]
-position = Vector2(189, -183)
+[node name="PoisonDeath_11_-12" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(201, -183)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone4" unique_id=1381684073]
-position = Vector2(5, -8)
-shape = SubResource("RectangleShape2D_roufk")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_11_-12"]
+shape = SubResource("PoisonRun_3")
 
-[node name="killzone5" parent="." unique_id=3440497 instance=ExtResource("11_0fu15")]
-position = Vector2(313, -191)
+[node name="PoisonDeath_18_-12" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(313, -183)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone5" unique_id=1053485413]
-position = Vector2(0, 1.5)
-shape = SubResource("RectangleShape2D_hhfbr")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_18_-12"]
+shape = SubResource("PoisonRun_3")
+
+[node name="PoisonDeath_-9_-7" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(-95, -103)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_-9_-7"]
+shape = SubResource("PoisonRun_6")
+
+[node name="PoisonDeath_-9_-6" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(-95, -87)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_-9_-6"]
+shape = SubResource("PoisonRun_6")
+
+[node name="PoisonDeath_-8_-5" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(-95, -71)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_-8_-5"]
+shape = SubResource("PoisonRun_4")
+
+[node name="PoisonDeath_7_1" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(177, 25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_7_1"]
+shape = SubResource("PoisonRun_8")
+
+[node name="PoisonDeath_8_2" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(177, 41)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_8_2"]
+shape = SubResource("PoisonRun_6")
+
+[node name="PoisonDeath_11_3" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(185, 57)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_11_3"]
+shape = SubResource("PoisonRun_1")
+
+[node name="PoisonDeath_-9_12" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(-119, 201)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_-9_12"]
+shape = SubResource("PoisonRun_3")
+
+[node name="PoisonDeath_4_12" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(97, 201)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_4_12"]
+shape = SubResource("PoisonRun_4")
+
+[node name="PoisonDeath_-23_13" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(-287, 217)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_-23_13"]
+shape = SubResource("PoisonRun_10")
+
+[node name="PoisonDeath_-9_13" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(-119, 217)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_-9_13"]
+shape = SubResource("PoisonRun_3")
+
+[node name="PoisonDeath_4_13" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(97, 217)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_4_13"]
+shape = SubResource("PoisonRun_4")
+
+[node name="PoisonDeath_-23_14" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(-287, 233)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_-23_14"]
+shape = SubResource("PoisonRun_10")
+
+[node name="PoisonDeath_4_14" parent="." instance=ExtResource("11_0fu15")]
+position = Vector2(97, 233)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonDeath_4_14"]
+shape = SubResource("PoisonRun_4")
 
 [node name="Area2D26" parent="." unique_id=1203815249 instance=ExtResource("10_ntdhj")]
 position = Vector2(-16, -250)
@@ -711,34 +685,52 @@ theme_override_font_sizes/font_size = 22
 text = "Minion Madness"
 script = ExtResource("13_voubc")
 
+[node name="VectorLower" parent="." instance=ExtResource("3_oqlok")]
+position = Vector2(-55, 189)
+patrol_distance = 28.0
+speed = 50.0
+chase_speed = 90.0
+contact_damage = 15
+
+[node name="VectorMiddle" parent="." instance=ExtResource("3_oqlok")]
+position = Vector2(-240, 13)
+patrol_distance = 28.0
+speed = 50.0
+chase_speed = 90.0
+contact_damage = 15
+
+[node name="VectorUpperRight" parent="." instance=ExtResource("3_oqlok")]
+position = Vector2(400, -211)
+patrol_distance = 30.0
+speed = 55.0
+chase_speed = 95.0
+contact_damage = 20
+
 [node name="HUD" parent="." unique_id=615369625 instance=ExtResource("11_dnkej")]
 
 [node name="NextLevel" parent="." unique_id=946880488 instance=ExtResource("16_06ecp")]
 position = Vector2(487, -273)
 
-[node name="Checkpoint1" type="Area2D" parent="." unique_id=1348770855]
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("17_bahl2")
+[node name="Checkpoint1" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(-151, 185)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint1" unique_id=347276040]
-position = Vector2(171, 130)
-shape = SubResource("RectangleShape2D_np2pn")
+[node name="Checkpoint2" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(57, 153)
 
-[node name="RespawnPoint" type="Marker2D" parent="Checkpoint1" unique_id=2076169143]
-position = Vector2(170, 130)
+[node name="Checkpoint3" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(313, 105)
 
-[node name="Checkpoint2" type="Area2D" parent="." unique_id=911988579]
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("17_bahl2")
+[node name="Checkpoint4" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(-375, -151)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint2" unique_id=391389635]
-position = Vector2(65, -3)
-shape = SubResource("RectangleShape2D_np2pn")
+[node name="Checkpoint5" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(41, 9)
 
-[node name="RespawnPoint" type="Marker2D" parent="Checkpoint2" unique_id=2018225065]
-position = Vector2(66, -1)
+[node name="Checkpoint6" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(-39, -215)
+
+[node name="Checkpoint7" parent="." instance=ExtResource("checkpoint_sign")]
+position = Vector2(153, -215)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1043044036]
 

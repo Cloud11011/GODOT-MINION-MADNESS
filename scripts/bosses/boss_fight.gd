@@ -1,5 +1,7 @@
 extends Node2D
 
+@export var fall_limit_y := 730.0
+
 var victory := false
 var global_music: AudioStreamPlayer2D
 var global_music_position := 0.0
@@ -34,7 +36,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if victory:
 		return
-	if player.global_position.y > 730.0 and not player.is_dead:
+	if player.global_position.y > fall_limit_y and not player.is_dead:
 		player.health.take_damage(player.health.current_health)
 
 
@@ -47,13 +49,13 @@ func _fit_camera() -> void:
 
 
 func _on_boss_defeated() -> void:
-	if victory:
+	if victory or not GameManager.begin_victory():
 		return
 	victory = true
 	player.hurtbox.grant_invulnerability(5.0)
 	player.ranged_attack_enabled = false
 	hud.show_victory()
-	await get_tree().create_timer(2.5).timeout
+	await get_tree().create_timer(2.5, false).timeout
 	GameManager.win_game()
 
 
