@@ -23,7 +23,7 @@ var original_sprite_modulate: Color
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: Health = get_node_or_null("Health") as Health
 @onready var hurtbox = get_node_or_null("HurtBox")
-@onready var jump_sound_effect: AudioStreamPlayer = $JumpSoundEffect
+@onready var jump_sound_effect: AudioStreamPlayer = get_node_or_null("JumpSoundEffect") as AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -54,7 +54,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, knockback_friction * delta)
 	else:
 		if Input.is_action_just_pressed(jump_action) and is_on_floor():
-			jump_sound_effect.play()
+			if jump_sound_effect:
+				jump_sound_effect.play()
 			velocity.y = jump_velocity
 		direction = Input.get_axis(move_left_action, move_right_action)
 		velocity.x = direction * speed if direction else move_toward(velocity.x, 0.0, speed)
@@ -124,13 +125,15 @@ func _on_health_died() -> void:
 		return
 
 	is_dead = true
+	if not GameManager.begin_death():
+		return
 	knockback_left = 0.0
 	velocity = Vector2.ZERO
 
 	if hurtbox:
 		hurtbox.set_deferred("monitoring", false)
 
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 
 	if not is_inside_tree():
 		return

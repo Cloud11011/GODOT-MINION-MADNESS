@@ -17,6 +17,11 @@ var high_score: int = 0
 var bananas: int = 0
 # Tests can disable persistent saves to protect existing user://highscore.save.
 var persistent_saves_enabled := true
+var level_entry_score := 0
+var level_entry_bananas := 0
+var transition_pending := false
+var death_pending := false
+var victory_pending := false
 
 func add_bananas(amount: int = 1) -> void:
 	if amount <= 0:
@@ -56,23 +61,58 @@ func collect_banana(pickup_path: NodePath) -> bool:
 
 
 func restore_checkpoint_inventory() -> void:
-	score = checkpoint_score if has_checkpoint else 0
-	bananas = checkpoint_bananas if has_checkpoint else 0
+	score = checkpoint_score if has_checkpoint else level_entry_score
+	bananas = checkpoint_bananas if has_checkpoint else level_entry_bananas
 	credited_banana_ids = checkpoint_credited_banana_ids.duplicate() if has_checkpoint else {}
 	score_changed.emit(score)
 	bananas_changed.emit(bananas)
 
 
-func restart_current_level() -> void:
+func can_interact(body: Node) -> bool:
+	return not transition_pending and not death_pending and not victory_pending and body.is_in_group("player") and not bool(body.get("is_dead"))
+
+
+func begin_death() -> bool:
+	if transition_pending or death_pending or victory_pending:
+		return false
+	death_pending = true
+	return true
+
+
+func begin_victory() -> bool:
+	if transition_pending or death_pending or victory_pending:
+		return false
+	victory_pending = true
+	return true
+
+
+func _transition(path: String) -> void:
+	if transition_pending:
+		return
+	transition_pending = true
 	get_tree().paused = false
-	lives = MAX_LIVES
-	score = 0
-	bananas = 0
+	_change_scene.call_deferred(path)
+
+
+func _change_scene(path: String) -> void:
+	var tree := get_tree()
+	var error := tree.change_scene_to_file(path)
+	if error == OK:
+		await tree.scene_changed
+	else:
+		push_error("Could not load scene: " + path)
+	transition_pending = false
+	death_pending = false
+	victory_pending = false
+
+
+func restart_current_level() -> void:
+	if transition_pending or death_pending or victory_pending:
+		return
+	var path := get_tree().current_scene.scene_file_path
 	clear_checkpoint()
-	lives_changed.emit(lives)
-	score_changed.emit(score)
-	bananas_changed.emit(bananas)
-	get_tree().reload_current_scene.call_deferred()
+	restore_checkpoint_inventory()
+	_transition(path)
 
 
 func _ready() -> void:
@@ -90,6 +130,9 @@ func add_score(amount: int) -> void:
 
 # LIVES
 func lose_life() -> void:
+	if transition_pending or victory_pending or lives <= 0:
+		return
+	death_pending = true
 	lives -= 1
 	lives_changed.emit(lives)
 	restore_checkpoint_inventory()
@@ -97,11 +140,13 @@ func lose_life() -> void:
 	if lives <= 0:
 		game_over()
 	else:
-		get_tree().reload_current_scene.call_deferred()
+		_transition(get_tree().current_scene.scene_file_path)
 
 
 # START A NEW GAME
 func start_new_game() -> void:
+	if transition_pending or death_pending or victory_pending:
+		return
 	score = 0
 	lives = MAX_LIVES
 	bananas = 0
@@ -110,31 +155,39 @@ func start_new_game() -> void:
 	lives_changed.emit(lives)
 	clear_checkpoint()
 
-	get_tree().change_scene_to_file.call_deferred(FIRST_LEVEL)
+	level_entry_score = 0
+	level_entry_bananas = 0
+	_transition(FIRST_LEVEL)
 
 
 # CHANGE LEVEL
 func go_to_level(path: String) -> void:
+	if transition_pending or death_pending or victory_pending:
+		return
 	save_high_score()
+	level_entry_score = score
+	level_entry_bananas = bananas
 	clear_checkpoint()
-	get_tree().change_scene_to_file.call_deferred(path)
+	_transition(path)
 
 
 # GAME OVER
 func game_over() -> void:
 	save_high_score()
-	get_tree().change_scene_to_file.call_deferred(GAME_OVER_SCENE)
+	_transition(GAME_OVER_SCENE)
 
 
 # WIN
 func win_game() -> void:
 	save_high_score()
-	get_tree().change_scene_to_file.call_deferred(WIN_SCENE)
+	if not death_pending:
+		_transition(WIN_SCENE)
 
 
 # RETURN TO MAIN MENU
 func back_to_menu() -> void:
-	get_tree().change_scene_to_file.call_deferred(MENU_SCENE)
+	if not transition_pending and not death_pending and not victory_pending:
+		_transition(MENU_SCENE)
 
 
 # CHECKPOINTS

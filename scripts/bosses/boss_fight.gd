@@ -47,13 +47,13 @@ func _fit_camera() -> void:
 
 
 func _on_boss_defeated() -> void:
-	if victory:
+	if victory or not GameManager.begin_victory():
 		return
 	victory = true
 	player.hurtbox.grant_invulnerability(5.0)
 	player.ranged_attack_enabled = false
 	hud.show_victory()
-	await get_tree().create_timer(2.5).timeout
+	await get_tree().create_timer(2.5, false).timeout
 	GameManager.win_game()
 
 

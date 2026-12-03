@@ -23,7 +23,7 @@ func _collect(body: Node2D) -> void:
 	if collected:
 		return
 
-	if not body.is_in_group("player"):
+	if not GameManager.can_interact(body):
 		return
 
 	collected = true
