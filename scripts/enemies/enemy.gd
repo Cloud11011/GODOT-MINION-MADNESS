@@ -56,10 +56,16 @@ func _patrol() -> void:
 	elif direction < 0 and global_position.x <= start_x - patrol_distance:
 		direction = 1
 
-	var wall_ahead := ray_cast_right.is_colliding() if direction > 0 else ray_cast_left.is_colliding()
-
-	if wall_ahead or (is_on_floor() and not _has_floor_ahead()):
-		direction *= -1
+	# If neither direction has a safe path, stop rather than flipping every tick.
+	if not _can_move_in_direction(direction):
+		var opposite := -direction
+		if not _can_move_in_direction(opposite):
+			velocity.x = 0.0
+			return
+		if (opposite > 0 and global_position.x >= start_x + patrol_distance) or (opposite < 0 and global_position.x <= start_x - patrol_distance):
+			velocity.x = 0.0
+			return
+		direction = opposite
 
 	animated_sprite.flip_h = direction < 0
 	velocity.x = direction * speed
@@ -75,16 +81,21 @@ func _chase_player() -> void:
 	direction = 1 if distance_x > 0.0 else -1
 	animated_sprite.flip_h = direction < 0
 
-	var wall_ahead := ray_cast_right.is_colliding() if direction > 0 else ray_cast_left.is_colliding()
-	if wall_ahead or (is_on_floor() and not _has_floor_ahead()):
+	if not _can_move_in_direction(direction):
 		velocity.x = 0.0
 		return
 
 	velocity.x = direction * chase_speed
 
 
-func _has_floor_ahead() -> bool:
-	ledge_check.position.x = absf(ledge_check.position.x) * direction
+func _can_move_in_direction(move_direction: int) -> bool:
+	var wall_ray := ray_cast_right if move_direction > 0 else ray_cast_left
+	wall_ray.force_raycast_update()
+	if wall_ray.is_colliding():
+		return false
+	if not is_on_floor():
+		return true
+	ledge_check.position.x = absf(ledge_check.position.x) * move_direction
 	ledge_check.force_raycast_update()
 	return ledge_check.is_colliding()
 

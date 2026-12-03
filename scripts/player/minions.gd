@@ -48,8 +48,11 @@ func throw_banana() -> bool:
 	throw_cooldown_left = throw_cooldown
 	var facing := -1.0 if animated_sprite.flip_h else 1.0
 	var banana = BananaProjectile.instantiate()
+	# Campaign sprite/body are offset six pixels from the root. The boss
+	# variant is centered and keeps its current projectile origin unchanged.
+	var origin_offset := Vector2(6, 0) if playable_bounds.has_area() else Vector2.ZERO
 	banana.position = get_tree().current_scene.to_local(
-		global_position + Vector2(throw_origin.x * facing, throw_origin.y)
+		global_position + origin_offset + Vector2(throw_origin.x * facing, throw_origin.y)
 	)
 	banana.velocity = Vector2(facing * 650.0, 0.0)
 	get_tree().current_scene.add_child(banana)
