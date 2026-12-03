@@ -158,6 +158,15 @@ func _on_health_died() -> void:
 
 	if hurtbox:
 		hurtbox.set_deferred("monitoring", false)
+	if flash_tween and flash_tween.is_valid():
+		flash_tween.kill()
+	var death_audio := AudioStreamPlayer.new()
+	death_audio.stream = preload("res://assets/audio/sfx/minion dead.mp3")
+	add_child(death_audio)
+	death_audio.play()
+	var death_tween := create_tween().set_parallel(true)
+	death_tween.tween_property(animated_sprite, "modulate:a", 0.0, 0.35)
+	death_tween.tween_property(animated_sprite, "rotation", 0.25, 0.35)
 
 	await get_tree().create_timer(0.4, false).timeout
 

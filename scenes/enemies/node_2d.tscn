@@ -136,6 +136,7 @@ radius = 80.0
 [node name="vector" type="CharacterBody2D" unique_id=812766500]
 collision_layer = 4
 script = ExtResource("1_ehm1a")
+contact_damage = 25
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=118884213]
 position = Vector2(1, -10)

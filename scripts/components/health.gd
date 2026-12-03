@@ -17,13 +17,12 @@ func _ready() -> void:
 
 
 func take_damage(amount: int) -> void:
-	if is_dead:
+	if is_dead or amount <= 0:
 		return
 
 	current_health -= amount
 	current_health = max(current_health, 0)
 
-	print("Health:", current_health)
 
 	health_changed.emit(current_health, max_health)
 
@@ -42,6 +41,9 @@ func die() -> void:
 		return
 
 	is_dead = true
+	if current_health != 0:
+		current_health = 0
+		health_changed.emit(current_health, max_health)
 	died.emit()
 
 

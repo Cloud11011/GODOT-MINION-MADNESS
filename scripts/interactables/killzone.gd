@@ -9,7 +9,7 @@ func _on_body_entered(body: Node) -> void:
 		return
 
 	if body.is_in_group("enemies") and body.has_method("die"):
-		body.die()
+		body.die(false)
 		return
 
 	if not GameManager.can_interact(body):

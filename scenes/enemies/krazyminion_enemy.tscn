@@ -164,7 +164,7 @@ position = Vector2(5, -11)
 shape = SubResource("CapsuleShape2D_rej7q")
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=225638218]
-position = Vector2(5, 11)
+position = Vector2(5, -11)
 target_position = Vector2(-12, 0)
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=1311657437]

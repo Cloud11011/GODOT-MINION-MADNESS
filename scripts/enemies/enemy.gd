@@ -75,7 +75,8 @@ func _chase_player() -> void:
 	direction = 1 if distance_x > 0.0 else -1
 	animated_sprite.flip_h = direction < 0
 
-	if is_on_floor() and not _has_floor_ahead():
+	var wall_ahead := ray_cast_right.is_colliding() if direction > 0 else ray_cast_left.is_colliding()
+	if wall_ahead or (is_on_floor() and not _has_floor_ahead()):
 		velocity.x = 0.0
 		return
 
@@ -145,12 +146,15 @@ func try_stomp(player: Node2D) -> bool:
 	return true
 
 
-func die() -> void:
+func die(allow_drop: bool = true) -> void:
 	if defeated:
 		return
 	defeated = true
+	var health := get_node_or_null("Health") as Health
+	if health != null and not health.is_dead:
+		health.die()
 	var drop_component := get_node_or_null("DropOnDeath")
-	if drop_component != null and drop_component.has_method("spawn_drop"):
+	if allow_drop and drop_component != null and drop_component.has_method("spawn_drop"):
 		drop_component.spawn_drop(global_position)
 	target_player = null
 	velocity = Vector2.ZERO

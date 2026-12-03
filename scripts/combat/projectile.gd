@@ -51,13 +51,12 @@ func _physics_process(delta: float) -> void:
 	var hit := get_world_2d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty():
 		var target: Object = hit["collider"]
-		if targets_player and target.has_method("receive_enemy_hit"):
-			target.receive_enemy_hit(global_position, damage)
-		elif not targets_player:
-			if target.has_method("receive_banana_hit"):
-				target.receive_banana_hit(damage)
-			elif target is Node and target.is_in_group("enemies") and target.has_method("die"):
-				target.die()
+		if target.has_method("receive_banana_hit"):
+			target.receive_banana_hit(damage)
+		elif target is Node and target.is_in_group("enemies"):
+			var health := target.get_node_or_null("Health") as Health
+			if health != null:
+				health.take_damage(damage)
 		spent = true
 		queue_free()
 		return
