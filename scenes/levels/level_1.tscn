@@ -409,6 +409,13 @@ visibility_layer = 2
 z_index = 5
 position = Vector2(-439, 120)
 playable_bounds = Rect2(-560, -420, 1160, 700)
+jump_velocity = -330.0
+ground_acceleration = 1800.0
+ground_deceleration = 2200.0
+air_acceleration = 1600.0
+floor_snap_length = 3.0
+platform_on_leave = 1
+platform_floor_layers = 1
 
 [node name="Camera2D" type="Camera2D" parent="Minions" unique_id=1048503872]
 position = Vector2(8, -4)

@@ -5,6 +5,10 @@ const JUMP_VELOCITY = -300.0
 const DamagePopUpScene := preload("res://scenes/ui/damage_pop_up.tscn")
 
 @export var playable_bounds := Rect2()
+# Zero keeps the existing movement response for other scenes (including the boss).
+@export var ground_acceleration := 0.0
+@export var ground_deceleration := 0.0
+@export var air_acceleration := 0.0
 @export var speed: float = SPEED
 @export var jump_velocity: float = JUMP_VELOCITY
 @export_range(0.0, 0.25, 0.01) var coyote_time := 0.10
@@ -77,7 +81,12 @@ func _physics_process(delta: float) -> void:
 			coyote_left = 0.0
 			jump_buffer_left = 0.0
 		direction = Input.get_axis(move_left_action, move_right_action)
-		velocity.x = direction * speed if direction else move_toward(velocity.x, 0.0, speed)
+		var target_speed := direction * speed
+		if ground_acceleration > 0.0:
+			var acceleration := air_acceleration if not is_on_floor() else (ground_acceleration if direction != 0.0 else ground_deceleration)
+			velocity.x = move_toward(velocity.x, target_speed, maxf(acceleration, 1.0) * delta)
+		else:
+			velocity.x = target_speed if direction else move_toward(velocity.x, 0.0, speed)
 
 	if direction != 0.0:
 		animated_sprite.flip_h = direction < 0.0

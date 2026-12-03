@@ -9,11 +9,16 @@ extends AnimatableBody2D
 var start_position: Vector2
 var toward_end := true
 var wait_remaining := 0.0
+# Advance an independent path position; AnimatableBody2D can defer syncing
+# its visible transform until the physics server has accepted the move.
+var path_position: Vector2
 
 
 func _ready() -> void:
 	start_position = position
+	path_position = start_position
 	sync_to_physics = true
+	process_physics_priority = -10
 	set_physics_process(not travel_offset.is_zero_approx())
 
 
@@ -22,7 +27,8 @@ func _physics_process(delta: float) -> void:
 		wait_remaining = maxf(0.0, wait_remaining - delta)
 		return
 	var target := start_position + travel_offset if toward_end else start_position
-	position = position.move_toward(target, travel_speed * delta)
-	if position.is_equal_approx(target):
+	path_position = path_position.move_toward(target, travel_speed * delta)
+	position = path_position
+	if path_position.is_equal_approx(target):
 		toward_end = not toward_end
 		wait_remaining = endpoint_wait
