@@ -41,6 +41,16 @@ func check_signs(level: Node, expected: int, coordinates: Array[Vector2]) -> voi
 			count += 1
 			check(child.has_node("RespawnPoint") and child.has_node("CollisionShape2D"), "checkpoint has trigger and spawn marker")
 			check(coordinates.has(child.position), "checkpoint coincides with a sign tile")
+			var player_shape := level.get_node("Minions/CollisionShape2D") as CollisionShape2D
+			var marker := child.get_node("RespawnPoint") as Marker2D
+			var space := marker.get_world_2d().direct_space_state
+			var query := PhysicsShapeQueryParameters2D.new()
+			query.shape = player_shape.shape
+			query.transform = Transform2D(0.0, marker.global_position + player_shape.position)
+			query.collision_mask = 1
+			check(space.intersect_shape(query, 1).is_empty(), "checkpoint spawn does not intersect terrain")
+			var ray := PhysicsRayQueryParameters2D.create(marker.global_position + Vector2(6, -2), marker.global_position + Vector2(6, 16), 1)
+			check(not space.intersect_ray(ray).is_empty(), "checkpoint has supporting floor beneath spawn")
 	check(count == expected, "every placed sign has one checkpoint")
 
 
@@ -50,7 +60,20 @@ func check_motion(level: Node, names: Array[String]) -> void:
 		var platform = level.get_node(name)
 		starts[name] = platform.position
 		check(platform.travel_offset.length() > 0, name + " has a nonzero travel path")
-	await frames(30)
+		var collision := platform.get_node("CollisionShape2D") as CollisionShape2D
+		var query := PhysicsShapeQueryParameters2D.new()
+		query.shape = collision.shape
+		query.collision_mask = 1
+		query.exclude = [platform.get_rid()]
+		var clear := true
+		for step in range(21):
+			var sample: Vector2 = platform.start_position + platform.travel_offset * (float(step) / 20.0) + collision.position
+			query.transform = Transform2D(0.0, platform.get_parent().to_global(sample))
+			if not platform.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
+				clear = false
+				break
+		check(clear, name + " collision shape clears terrain along its path")
+	await frames(60)
 	for name in names:
 		var platform = level.get_node(name)
 		check(platform.position.distance_to(starts[name]) > 2.0, name + " moves during physics ticks")
@@ -121,6 +144,23 @@ func _run() -> void:
 	check_signs(level, 4, two_signs)
 	var two_platforms: Array[String] = ["level2platform", "level2platform2", "level2platform3"]
 	await check_motion(level, two_platforms)
+	var first_lift = level.get_node("level2platform")
+	var second_lift = level.get_node("level2platform2")
+	var third_lift = level.get_node("level2platform3")
+	check(not first_lift.start_at_end and second_lift.start_at_end and not third_lift.start_at_end, "vertical lifts start in alternating phases")
+	# Ride the first lift with real collision and normal player physics.
+	var lift_collision := first_lift.get_node("CollisionShape2D") as CollisionShape2D
+	var lift_shape := lift_collision.shape as RectangleShape2D
+	var top_y := lift_collision.global_position.y - lift_shape.size.y * 0.5
+	player.global_position = Vector2(lift_collision.global_position.x - 6.0, top_y - 2.0)
+	player.velocity = Vector2.ZERO
+	player.set_physics_process(true)
+	await frames(12)
+	var rider_start: Vector2 = player.global_position
+	var lift_start: Vector2 = first_lift.global_position
+	await frames(20)
+	check(player.is_on_floor() and absf((player.global_position.y - rider_start.y) - (first_lift.global_position.y - lift_start.y)) < 8.0, "player rides the moving lift without slipping through")
+	player.set_physics_process(false)
 	check(level.has_node("FallDeathbox/CollisionShape2D"), "Level 2 contains a physical fall deathbox")
 	check(level.has_node("PoisonDeath_63_33/CollisionShape2D"), "poison tile has a deathbox")
 	player.global_position = Vector2(600,740)

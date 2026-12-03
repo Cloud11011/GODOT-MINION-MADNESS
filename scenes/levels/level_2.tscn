@@ -319,7 +319,7 @@ position = Vector2(644, 231)
 position = Vector2(620, 233)
 
 [node name="level2platform3" parent="." unique_id=700776852 instance=ExtResource("3_pbc48")]
-position = Vector2(1048, 240)
+position = Vector2(1044, 240)
 travel_offset = Vector2(0, -130)
 travel_speed = 55
 endpoint_wait = 0.6
