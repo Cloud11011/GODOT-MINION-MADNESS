@@ -43,9 +43,11 @@ var has_checkpoint: bool = false
 var checkpoint_position: Vector2 = Vector2.ZERO
 var checkpoint_score: int = 0
 var checkpoint_bananas: int = 0
+var active_checkpoint_id := ""
+var visited_checkpoint_ids: Dictionary = {}
+signal checkpoint_changed(checkpoint_id: String)
 # A pickup's stable scene path is its identity for the current level.
-# Reloading after death makes bananas appear again but never grants a second reward
-# for bananas already credited at the active checkpoint.
+# Banked bananas are hidden on reload and cannot grant duplicate rewards.
 var credited_banana_ids: Dictionary = {}
 var checkpoint_credited_banana_ids: Dictionary = {}
 
@@ -191,16 +193,24 @@ func back_to_menu() -> void:
 
 
 # CHECKPOINTS
-func set_checkpoint(pos: Vector2) -> void:
+func set_checkpoint(pos: Vector2, checkpoint_id: String = "") -> void:
+	if not checkpoint_id.is_empty() and visited_checkpoint_ids.has(checkpoint_id):
+		return
+	active_checkpoint_id = checkpoint_id
+	if not checkpoint_id.is_empty():
+		visited_checkpoint_ids[checkpoint_id] = true
 	checkpoint_position = pos
 	has_checkpoint = true
 	checkpoint_score = score
 	checkpoint_bananas = bananas
 	checkpoint_credited_banana_ids = credited_banana_ids.duplicate()
 	save_high_score()
+	checkpoint_changed.emit(active_checkpoint_id)
 
 
 func clear_checkpoint() -> void:
+	active_checkpoint_id = ""
+	visited_checkpoint_ids.clear()
 	has_checkpoint = false
 	checkpoint_position = Vector2.ZERO
 	checkpoint_score = 0

@@ -12,6 +12,8 @@ func _on_body_entered(body: Node) -> void:
 		body.die()
 		return
 
+	if not GameManager.can_interact(body):
+		return
 	var health = body.get_node_or_null("Health")
 
 	if health:

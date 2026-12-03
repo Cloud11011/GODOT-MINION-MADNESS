@@ -6,6 +6,14 @@ extends Area2D
 var collected := false
 
 
+func _ready() -> void:
+	if GameManager.credited_banana_ids.has(str(get_path())):
+		collected = true
+		hide()
+		set_deferred("monitoring", false)
+		queue_free()
+
+
 func _on_body_entered(body: Node2D) -> void:
 	_collect(body)
 

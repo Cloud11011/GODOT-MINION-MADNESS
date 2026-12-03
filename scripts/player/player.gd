@@ -4,6 +4,7 @@ const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
 const DamagePopUpScene := preload("res://scenes/ui/damage_pop_up.tscn")
 
+@export var playable_bounds := Rect2()
 @export var speed: float = SPEED
 @export var jump_velocity: float = JUMP_VELOCITY
 @export var stomp_bounce_velocity: float = -230.0
@@ -39,6 +40,8 @@ func _ready() -> void:
 	if GameManager.has_checkpoint:
 		global_position = GameManager.checkpoint_position
 		velocity = Vector2.ZERO
+		if hurtbox:
+			hurtbox.grant_invulnerability(1.25)
 
 
 
@@ -64,6 +67,9 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.flip_h = direction < 0.0
 	_update_animation(direction)
 	move_and_slide()
+	if playable_bounds.has_area() and not playable_bounds.has_point(global_position):
+		if health and not health.is_dead:
+			health.take_damage(health.current_health)
 
 
 func _update_animation(direction: float) -> void:
