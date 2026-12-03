@@ -50,6 +50,7 @@ func _ready() -> void:
 		velocity = Vector2.ZERO
 		if hurtbox:
 			hurtbox.grant_invulnerability(1.25)
+	if GameManager.has_checkpoint or playable_bounds.has_area():
 		var camera := get_node_or_null("Camera2D") as Camera2D
 		if camera:
 			camera.reset_smoothing.call_deferred()
@@ -174,6 +175,9 @@ func _on_health_died() -> void:
 		flash_tween.kill()
 	var death_audio := AudioStreamPlayer.new()
 	death_audio.stream = preload("res://assets/audio/sfx/minion dead.mp3")
+	if playable_bounds.has_area():
+		death_audio.bus = &"Sfx Dead"
+		death_audio.volume_db = -4.0
 	add_child(death_audio)
 	death_audio.play()
 	var death_tween := create_tween().set_parallel(true)

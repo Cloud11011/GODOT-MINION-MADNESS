@@ -256,6 +256,8 @@ limit_right = 1200
 limit_bottom = 688
 limit_smoothed = true
 position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+process_callback = 0
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1426925904]
 z_index = 1

@@ -9,7 +9,7 @@ func _ready() -> void:
 	anchors_preset = PRESET_TOP_LEFT
 	offset_left = 16
 	offset_top = 16
-	offset_right = 220
+	offset_right = 310
 	offset_bottom = 40
 
 	var target := get_node_or_null(player_path)

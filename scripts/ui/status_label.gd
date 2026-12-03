@@ -11,7 +11,7 @@ func _ready() -> void:
 	anchors_preset = PRESET_TOP_LEFT
 	offset_left = 16
 	offset_top = 44
-	offset_right = 260
+	offset_right = 310
 	offset_bottom = 68
 	health_component = get_node_or_null(health_path) as Health
 	if not health_component:

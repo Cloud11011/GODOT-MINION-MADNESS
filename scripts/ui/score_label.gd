@@ -8,4 +8,4 @@ func _ready() -> void:
 
 
 func _on_score_changed(new_score: int) -> void:
-	text = "Bananas: %d" % new_score
+	text = "Score: %d" % new_score

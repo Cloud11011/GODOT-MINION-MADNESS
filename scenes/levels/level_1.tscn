@@ -432,6 +432,8 @@ limit_right = 496
 limit_bottom = 256
 limit_smoothed = true
 position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+process_callback = 0
 
 [node name="poison krazy minion" type="TileMapLayer" parent="." unique_id=61698003]
 z_index = 10

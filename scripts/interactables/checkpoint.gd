@@ -21,6 +21,7 @@ func _on_body_entered(body: Node2D) -> void:
 	GameManager.set_checkpoint(respawn_point.global_position, checkpoint_id)
 	var audio := AudioStreamPlayer2D.new()
 	audio.stream = preload("res://assets/audio/sfx/power_up.wav")
+	audio.volume_db = -6.0
 	add_child(audio)
 	audio.finished.connect(audio.queue_free)
 	audio.play()
