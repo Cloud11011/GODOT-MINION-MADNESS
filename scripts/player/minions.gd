@@ -20,10 +20,10 @@ func _ready() -> void:
 	super._ready()
 	melee_component = MeleeComponent.instantiate() as Area2D
 	add_child(melee_component)
-	melee_component.attack_started.connect(_animate_melee)
+	melee_component.connect("attack_started", _animate_melee)
 	# The arena minion is larger than the campaign minion.
 	if unlimited_bananas:
-		melee_component.reach = 32.0
+		melee_component.set("reach", 32.0)
 
 func _init() -> void:
 	speed = 100.0

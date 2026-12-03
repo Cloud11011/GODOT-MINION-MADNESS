@@ -1,1 +1,39 @@
-# GODOT-MINION-MADNESS
+# Minion Madness
+
+Godot 4.7 2D platformer. Campaign: Level 1 → Level 2 → El Macho boss fight. Open `project.godot` in the matching Godot editor and run the main scene.
+
+## Remediation branches
+
+Each branch includes its predecessors; review the incremental diffs in order. Main is intentionally unchanged.
+
+1. `fix/batch-01-core-state` — life, score, ammo, death, pause and scene transition guards.
+2. `fix/batch-02-sign-checkpoints-deathboxes` — every placed wooden sign (7 in Level 1, 4 in Level 2), persistent checkpoint activation, Level 2 poison and fall hazards, fallback world bounds.
+3. `fix/batch-03-moving-platforms` — six campaign platforms use a physics-driven controller; original boss platforms stay stationary; jump buffer and coyote time.
+4. `fix/batch-04-combat-feedback` — health-based damage, boss melee, raycasts, input and action feedback.
+5. `fix/batch-05-regression-review` — campaign regression coverage, integration adjustments, and documentation.
+
+## Gameplay decisions
+
+- Death restores the last sign checkpoint (health, position, banked score and ammo). Before the first checkpoint, it restores the level-entry inventory. Each death costs one life.
+- Restart Level restores entry inventory, clears sign activation and preserves the remaining lives. Start Game resets the entire run.
+- A sign activates once per level attempt; revisiting an already-activated sign does not replace a newer checkpoint. A green check identifies the active sign; earlier signs show a muted check.
+- Ordinary enemies use 20 damage per banana and 25 per melee swing; stomp still defeats ordinary enemies. Boss melee uses the same damage system; boss bananas remain unlimited.
+- Moving-platform routes are based on tile geometry and should be adjusted only after playtesting.
+
+## Verification
+
+Import the project in the matching Godot version, then run each test individually:
+
+```sh
+godot --headless --path . --editor --import --quit
+godot --headless --path . --script res://tests/campaign_remediation_regression.gd
+godot --headless --path . --script res://tests/core_remediation_regression.gd
+godot --headless --path . --script res://tests/combat_regression.gd
+godot --headless --path . --script res://tests/health_pickup_regression.gd
+godot --headless --path . --script res://tests/boss_integration_structure.gd
+godot --headless --path . --script res://tests/boss_combat_regression.gd
+```
+
+These scripts are committed test cases, not a claim of passing runtime tests. The remediation was reviewed statically; a compatible Godot executable was unavailable in the editing environment.
+
+Before merging, manually play both levels: touch every sign, die after each sign, verify safe respawn and one lost life, test poison and out-of-bounds death, ride all six moving platforms in both directions, finish both levels, retry the boss, and test simultaneous defeat/death and pausing. Confirm movement paths and difficulty on the real map. Do not merge if there are parser errors, failed tests, or unreachable jumps.

@@ -71,7 +71,7 @@ func restore_checkpoint_inventory() -> void:
 
 
 func can_interact(body: Node) -> bool:
-	return not transition_pending and not death_pending and not victory_pending and body.is_in_group("player") and not bool(body.get("is_dead"))
+	return is_instance_valid(body) and not transition_pending and not death_pending and not victory_pending and body.is_in_group("player") and not bool(body.get("is_dead"))
 
 
 func begin_death() -> bool:
@@ -175,15 +175,18 @@ func go_to_level(path: String) -> void:
 
 # GAME OVER
 func game_over() -> void:
+	if transition_pending or victory_pending:
+		return
 	save_high_score()
 	_transition(GAME_OVER_SCENE)
 
 
 # WIN
 func win_game() -> void:
+	if transition_pending or death_pending:
+		return
 	save_high_score()
-	if not death_pending:
-		_transition(WIN_SCENE)
+	_transition(WIN_SCENE)
 
 
 # RETURN TO MAIN MENU

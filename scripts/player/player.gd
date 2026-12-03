@@ -97,7 +97,7 @@ func _update_animation(direction: float) -> void:
 
 
 func receive_enemy_hit(source_position: Vector2, amount: int) -> bool:
-	if is_dead or hurtbox == null:
+	if is_dead or hurtbox == null or GameManager.transition_pending or GameManager.victory_pending:
 		return false
 	return hurtbox.take_hit(source_position, amount)
 
@@ -141,6 +141,9 @@ func _flash() -> void:
 func _on_took_damage(amount: int) -> void:
 	var popup := DamagePopUpScene.instantiate()
 	var scene := get_tree().current_scene as Node2D
+	if scene == null:
+		popup.free()
+		return
 	popup.position = scene.to_local(global_position + Vector2(0.0, -30.0))
 	popup.setup(amount)
 	scene.add_child(popup)

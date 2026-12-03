@@ -1,5 +1,7 @@
 extends Node2D
 
+@export var fall_limit_y := 730.0
+
 var victory := false
 var global_music: AudioStreamPlayer2D
 var global_music_position := 0.0
@@ -34,7 +36,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if victory:
 		return
-	if player.global_position.y > 730.0 and not player.is_dead:
+	if player.global_position.y > fall_limit_y and not player.is_dead:
 		player.health.take_damage(player.health.current_health)
 
 

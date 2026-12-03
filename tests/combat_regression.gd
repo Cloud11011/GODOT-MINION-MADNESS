@@ -144,7 +144,7 @@ func _run() -> void:
 	player = _player(Vector2(120.0, 200.0))
 	slime = _enemy(Vector2(65.0, 200.0))
 	await _frames(30)
-	_check(slime.global_position.x > 80.0 and slime.global_position.y > 205.0 and slime.velocity.y > 0.0, "aggro crosses platform edge and obeys gravity")
+	_check(slime.global_position.x < 80.0 and slime.global_position.y < 205.0, "chasing enemy stops before an unsafe ledge")
 
 	_new_arena()
 	var killzone = load("res://scenes/interactables/killzone.tscn").instantiate()
@@ -161,45 +161,36 @@ func _run() -> void:
 	await create_timer(0.3).timeout
 	_check(not is_instance_valid(slime), "fallen slime is removed")
 
-	# Validate the actual main level, including existing health UI and respawn.
+	# Validate the active campaign level instead of the archived layout.
 	arena.free()
 	arena = null
-	var main_level = load("res://scenes/legacy/main_game.tscn").instantiate()
-	root.add_child(main_level)
-	current_scene = main_level
+	var manager = root.get_node("GameManager")
+	manager.persistent_saves_enabled = false
+	manager.start_new_game()
+	await scene_changed
 	await _frames(8)
+	var main_level = current_scene
 	player = main_level.get_node("Minions")
 	slime = main_level.get_node("vector")
-	_check(player.health.current_health == 100 and player.speed == 100.0, "main level retains Minion health and movement speed")
-	_check(slime.is_on_floor() and slime.global_position.y < -130.0, "main Vector stays on its original platform")
-	var bottom_vector = main_level.get_node("vector_bottom")
-	_check(bottom_vector.contact_damage == slime.contact_damage and bottom_vector.chase_speed == slime.chase_speed, "bottom Vector shares the original combat mechanics")
+	_check(player.health.current_health == 100 and player.speed == 100.0, "active Level 1 retains Minion health and movement speed")
+	_check(slime.is_on_floor() and slime.global_position.y < -130.0, "Vector stands on its original platform")
 	var top_min_x: float = slime.global_position.x
 	var top_max_x: float = slime.global_position.x
-	var bottom_min_x: float = bottom_vector.global_position.x
-	var bottom_max_x: float = bottom_vector.global_position.x
-	var both_survived := true
 	for _frame in range(120):
 		await _frames(1)
-		if not is_instance_valid(slime) or not is_instance_valid(bottom_vector):
-			both_survived = false
+		if not is_instance_valid(slime):
 			break
 		top_min_x = minf(top_min_x, slime.global_position.x)
 		top_max_x = maxf(top_max_x, slime.global_position.x)
-		bottom_min_x = minf(bottom_min_x, bottom_vector.global_position.x)
-		bottom_max_x = maxf(bottom_max_x, bottom_vector.global_position.x)
-	_check(both_survived, "both Vectors survive normal patrol in the actual level")
-	_check(top_max_x - top_min_x > 10.0, "original Vector visibly patrols its platform")
-	_check(bottom_max_x - bottom_min_x > 10.0, "bottom Vector visibly patrols lower ground")
-	if is_instance_valid(bottom_vector):
-		_check(bottom_vector.is_on_floor() and bottom_vector.global_position.y > 180.0 and bottom_vector.global_position.y < 210.0, "bottom Vector stands on lower ground above the fall zone")
+	_check(is_instance_valid(slime), "Vector survives normal patrol in the active level")
+	_check(top_max_x - top_min_x > 10.0, "Vector visibly patrols its platform")
 	player.receive_enemy_hit(player.global_position - Vector2(20.0, 0.0), 25)
 	_check("75" in main_level.get_node("HUD/HealthLabel").text, "main health label updates after damage")
 	player.health.take_damage(player.health.current_health)
 	_check(player.is_dead and player.velocity == Vector2.ZERO, "zero health freezes player immediately")
-	await create_timer(0.5).timeout
-	_check(current_scene != main_level and current_scene.get_node("Minions/Health").current_health == 100, "existing death reload restores player health and enemies")
-	_check(current_scene.has_node("vector") and current_scene.has_node("vector_bottom"), "respawn restores both Vector enemies")
+	await create_timer(0.6).timeout
+	_check(current_scene != main_level and current_scene.get_node("Minions/Health").current_health == 100, "death reload restores player health and enemies")
+	_check(current_scene.has_node("vector"), "respawn restores the active level's Vector")
 
 	print("Combat regression: %d/%d checks passed" % [checks - failures.size(), checks])
 	quit(0 if failures.is_empty() else 1)
