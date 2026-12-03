@@ -7,6 +7,8 @@ const DamagePopUpScene := preload("res://scenes/ui/damage_pop_up.tscn")
 @export var playable_bounds := Rect2()
 @export var speed: float = SPEED
 @export var jump_velocity: float = JUMP_VELOCITY
+@export_range(0.0, 0.25, 0.01) var coyote_time := 0.10
+@export_range(0.0, 0.25, 0.01) var jump_buffer_time := 0.10
 @export var stomp_bounce_velocity: float = -230.0
 @export var knockback_force: float = 220.0
 @export var knockback_up: float = -180.0
@@ -17,6 +19,8 @@ const DamagePopUpScene := preload("res://scenes/ui/damage_pop_up.tscn")
 @export var jump_action: StringName = &"ui_accept"
 
 var is_dead := false
+var coyote_left := 0.0
+var jump_buffer_left := 0.0
 var knockback_left: float = 0.0
 var flash_tween: Tween
 var original_sprite_modulate: Color
@@ -42,24 +46,36 @@ func _ready() -> void:
 		velocity = Vector2.ZERO
 		if hurtbox:
 			hurtbox.grant_invulnerability(1.25)
+		var camera := get_node_or_null("Camera2D") as Camera2D
+		if camera:
+			camera.reset_smoothing.call_deferred()
 
 
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
-	if not is_on_floor():
+	if is_on_floor():
+		coyote_left = coyote_time
+	else:
 		velocity += get_gravity() * delta
+		coyote_left = maxf(0.0, coyote_left - delta)
+	if Input.is_action_just_pressed(jump_action):
+		jump_buffer_left = maxf(jump_buffer_time, delta)
+	else:
+		jump_buffer_left = maxf(0.0, jump_buffer_left - delta)
 
 	var direction: float = 0.0
 	if knockback_left > 0.0:
 		knockback_left = maxf(knockback_left - delta, 0.0)
 		velocity.x = move_toward(velocity.x, 0.0, knockback_friction * delta)
 	else:
-		if Input.is_action_just_pressed(jump_action) and is_on_floor():
+		if jump_buffer_left > 0.0 and (is_on_floor() or coyote_left > 0.0):
 			if jump_sound_effect:
 				jump_sound_effect.play()
 			velocity.y = jump_velocity
+			coyote_left = 0.0
+			jump_buffer_left = 0.0
 		direction = Input.get_axis(move_left_action, move_right_action)
 		velocity.x = direction * speed if direction else move_toward(velocity.x, 0.0, speed)
 
@@ -95,6 +111,8 @@ func _on_hurt(source_position: Vector2, amount: int) -> void:
 		push = 1.0
 	velocity = Vector2(push * knockback_force, knockback_up)
 	knockback_left = knockback_time
+	coyote_left = 0.0
+	jump_buffer_left = 0.0
 	_flash()
 
 
@@ -103,6 +121,8 @@ func bounce_after_stomp() -> void:
 		return
 	knockback_left = 0.0
 	velocity.y = stomp_bounce_velocity
+	coyote_left = 0.0
+	jump_buffer_left = 0.0
 	if hurtbox:
 		hurtbox.grant_invulnerability(0.15)
 	_update_animation(0.0)

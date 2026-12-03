@@ -349,117 +349,6 @@ texture = ExtResource("2_lrvbd")
 [sub_resource type="TileSet" id="TileSet_661gy"]
 sources/0 = SubResource("TileSetAtlasSource_d2op2")
 
-[sub_resource type="Animation" id="Animation_0rdsr"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-365, 211)]
-}
-
-[sub_resource type="Animation" id="Animation_ipu61"]
-resource_name = "move"
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-365, 211), Vector2(-240, 210)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_ygxny"]
-_data = {
-&"RESET": SubResource("Animation_0rdsr"),
-&"move": SubResource("Animation_ipu61")
-}
-
-[sub_resource type="Animation" id="Animation_ygxny"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(2, 36)]
-}
-
-[sub_resource type="Animation" id="Animation_wi4c7"]
-resource_name = "move2"
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(2, 36), Vector2(-173, 36)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_70vka"]
-_data = {
-&"RESET": SubResource("Animation_ygxny"),
-&"move2": SubResource("Animation_wi4c7")
-}
-
-[sub_resource type="Animation" id="Animation_2l77h"]
-length = 1.0333333
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-440, 37)]
-}
-
-[sub_resource type="Animation" id="Animation_nqdth"]
-resource_name = "move3"
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-440, 37), Vector2(-439, -123)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_5cypo"]
-_data = {
-&"RESET": SubResource("Animation_2l77h"),
-&"move3": SubResource("Animation_nqdth")
-}
-
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pco66"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pco66"]
@@ -539,27 +428,21 @@ tile_set = SubResource("TileSet_661gy")
 
 [node name="AnimatableBody2D" parent="." unique_id=183425429 instance=ExtResource("9_ryfpa")]
 position = Vector2(-365, 211)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D" unique_id=616832509]
-libraries/ = SubResource("AnimationLibrary_ygxny")
-autoplay = &"move"
-speed_scale = 0.6
+travel_offset = Vector2(125, -1)
+travel_speed = 75
+endpoint_wait = 0.0
 
 [node name="AnimatableBody2D2" parent="." unique_id=616101120 instance=ExtResource("9_ryfpa")]
 position = Vector2(2, 36)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D2" unique_id=2114157308]
-libraries/ = SubResource("AnimationLibrary_70vka")
-autoplay = &"move2"
-speed_scale = 0.3
+travel_offset = Vector2(-175, 0)
+travel_speed = 52.5
+endpoint_wait = 0.0
 
 [node name="AnimatableBody2D3" parent="." unique_id=1423274099 instance=ExtResource("9_ryfpa")]
 position = Vector2(-440, 37)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="AnimatableBody2D3" unique_id=883814972]
-libraries/ = SubResource("AnimationLibrary_5cypo")
-autoplay = &"move3"
-speed_scale = 0.6
+travel_offset = Vector2(1, -160)
+travel_speed = 96
+endpoint_wait = 0.0
 
 [node name="banana1" parent="." unique_id=1597111799 instance=ExtResource("10_ntdhj")]
 position = Vector2(-374, 200)
