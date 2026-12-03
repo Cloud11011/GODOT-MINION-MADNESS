@@ -507,6 +507,20 @@ travel_offset = Vector2(210, 0)
 travel_speed = 65.0
 endpoint_wait = 0.95
 
+[node name="KrazyMiddle" parent="." instance=ExtResource("5_b4j7a")]
+position = Vector2(412, 252)
+patrol_distance = 20.0
+speed = 55.0
+chase_speed = 95.0
+contact_damage = 15
+
+[node name="KrazyUpper" parent="." instance=ExtResource("5_b4j7a")]
+position = Vector2(400, 76)
+patrol_distance = 36.0
+speed = 65.0
+chase_speed = 105.0
+contact_damage = 20
+
 [node name="HUD" parent="." unique_id=615369625 instance=ExtResource("8_8qukl")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=550777111]

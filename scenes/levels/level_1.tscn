@@ -685,6 +685,27 @@ theme_override_font_sizes/font_size = 22
 text = "Minion Madness"
 script = ExtResource("13_voubc")
 
+[node name="VectorLower" parent="." instance=ExtResource("3_oqlok")]
+position = Vector2(-55, 189)
+patrol_distance = 28.0
+speed = 50.0
+chase_speed = 90.0
+contact_damage = 15
+
+[node name="VectorMiddle" parent="." instance=ExtResource("3_oqlok")]
+position = Vector2(-240, 13)
+patrol_distance = 28.0
+speed = 50.0
+chase_speed = 90.0
+contact_damage = 15
+
+[node name="VectorUpperRight" parent="." instance=ExtResource("3_oqlok")]
+position = Vector2(400, -211)
+patrol_distance = 30.0
+speed = 55.0
+chase_speed = 95.0
+contact_damage = 20
+
 [node name="HUD" parent="." unique_id=615369625 instance=ExtResource("11_dnkej")]
 
 [node name="NextLevel" parent="." unique_id=946880488 instance=ExtResource("16_06ecp")]

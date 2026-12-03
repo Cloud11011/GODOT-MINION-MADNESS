@@ -93,6 +93,7 @@ func _run() -> void:
 	player.set_physics_process(false)
 	var one_signs: Array[Vector2] = [Vector2(-151,185), Vector2(57,153), Vector2(313,105), Vector2(-375,-151), Vector2(41,9), Vector2(-39,-215), Vector2(153,-215)]
 	check_signs(level, 7, one_signs)
+	check(get_nodes_in_group("enemies").size() == 4, "Level 1 contains four active enemies")
 	var one_platforms: Array[String] = ["AnimatableBody2D", "AnimatableBody2D2", "AnimatableBody2D3"]
 	await check_motion(level, one_platforms)
 
@@ -142,8 +143,12 @@ func _run() -> void:
 	player.set_physics_process(false)
 	var two_signs: Array[Vector2] = [Vector2(360,568), Vector2(1000,504), Vector2(456,456), Vector2(680,248)]
 	check_signs(level, 4, two_signs)
-	var two_platforms: Array[String] = ["level2platform", "level2platform2", "level2platform3"]
+	check(get_nodes_in_group("enemies").size() == 5, "Level 2 contains five active enemies")
+	var two_platforms: Array[String] = ["level2platform", "level2platform2", "level2platform3", "HorizontalBridgeLower", "HorizontalBridgeMiddle", "HorizontalBridgeUpper"]
 	await check_motion(level, two_platforms)
+	for name in ["HorizontalBridgeLower", "HorizontalBridgeMiddle", "HorizontalBridgeUpper"]:
+		var bridge = level.get_node(name)
+		check(bridge.travel_offset.x != 0.0 and is_zero_approx(bridge.travel_offset.y), name + " moves horizontally")
 	var first_lift = level.get_node("level2platform")
 	var second_lift = level.get_node("level2platform2")
 	var third_lift = level.get_node("level2platform3")

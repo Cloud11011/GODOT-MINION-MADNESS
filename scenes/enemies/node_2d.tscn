@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://bphe73i6a3cw1" path="res://scripts/enemies/detection_zone.gd" id="3_detection"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_661gy"]
-radius = 3.0
-height = 12.0
+radius = 5.0
+height = 20.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4dvvg"]
 atlas = ExtResource("1_6e84v")
