@@ -16,6 +16,7 @@ var path_position: Vector2
 
 
 func _ready() -> void:
+	sync_to_physics = false
 	start_position = position
 	path_position = start_position
 	if start_at_end:

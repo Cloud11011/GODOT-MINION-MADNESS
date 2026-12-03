@@ -41,7 +41,9 @@ func _physics_process(delta: float) -> void:
 		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	_update_detected_player()
+	if is_instance_valid(target_player) and not _can_detect_player(target_player):
+		target_player = null
+		start_x = global_position.x
 	if is_instance_valid(target_player):
 		_chase_player()
 	else:
@@ -106,16 +108,6 @@ func _can_detect_player(body: Node2D) -> bool:
 		return false
 	var player_health := body.get_node_or_null("Health") as Health
 	return player_health == null or not player_health.is_dead
-
-
-func _update_detected_player() -> void:
-	if is_instance_valid(target_player) and detection_zone.overlaps_body(target_player) and _can_detect_player(target_player):
-		return
-	target_player = null
-	for body in detection_zone.get_overlapping_bodies():
-		if _can_detect_player(body):
-			target_player = body
-			break
 
 
 func _on_detection_zone_body_entered(body: Node2D) -> void:

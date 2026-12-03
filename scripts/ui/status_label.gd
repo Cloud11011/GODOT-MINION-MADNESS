@@ -8,6 +8,7 @@ var ammo_warning_left := 0.0
 
 func _ready() -> void:
 	text = ""
+	set_process(false)
 	anchors_preset = PRESET_TOP_LEFT
 	offset_left = 16
 	offset_top = 44
@@ -27,6 +28,7 @@ func _process(delta: float) -> void:
 	if ammo_warning_left > 0.0:
 		ammo_warning_left = maxf(0.0, ammo_warning_left - delta)
 		if ammo_warning_left == 0.0:
+			set_process(false)
 			_refresh()
 
 
@@ -36,6 +38,7 @@ func _on_changed(_current: int, _maximum: int) -> void:
 
 func _on_out_of_bananas() -> void:
 	ammo_warning_left = 1.2
+	set_process(true)
 	_refresh()
 
 

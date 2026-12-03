@@ -18,15 +18,6 @@ func _on_body_entered(body: Node2D) -> void:
 	_collect(body)
 
 
-func _on_body_shape_entered(
-	_body_rid: RID,
-	body: Node2D,
-	_body_shape_index: int,
-	_local_shape_index: int
-) -> void:
-	_collect(body)
-
-
 func _collect(body: Node2D) -> void:
 	if collected:
 		return
@@ -35,5 +26,6 @@ func _collect(body: Node2D) -> void:
 		return
 
 	collected = true
+	set_deferred("monitoring", false)
 	GameManager.collect_banana(get_path())
 	animation_player.play("pickup")

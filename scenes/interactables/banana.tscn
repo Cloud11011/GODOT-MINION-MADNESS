@@ -133,6 +133,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_6bkyw"]
 resource_name = "pickup"
+length = 1.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -214,4 +215,3 @@ bus = &"Sfx Banana"
 libraries/ = SubResource("AnimationLibrary_srj6n")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
